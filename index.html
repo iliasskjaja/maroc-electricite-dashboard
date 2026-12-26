@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électricité au Maroc : production, demande et pointe (2000-2025)</title>
+<meta name="description" content="Tableau de bord interactif de l'électricité au Maroc : mix de production par filière, demande, pointe annuelle et puissance installée. Séries OWID et ONEE présentées séparément, avec leur version et leurs unités.">
+<meta name="theme-color" content="#0d1b26">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">IK</span>
+    <div>
+      <h1>Électricité au Maroc : production, demande et pointe</h1>
+      <p>2000-2025 &middot; mix par filière, bilan annuel, pointe officielle &middot; deux sources tenues séparées</p>
+    </div>
+  </div>
+  <div class="source">
+    OWID, jeu de données Energy, version du <span id="dsDate">2026-09-30</span><br>
+    ONEE, communiqués du conseil d'administration
+  </div>
+</header>
+
+<main>
+  <section class="panel span-2" aria-label="Sélection de l'année">
+    <h2>Année</h2>
+    <div class="yearbar">
+      <div class="year-display">
+        <span class="y num" id="yearOut">2025</span>
+        <span class="lbl">année affichée</span>
+      </div>
+      <div class="slider-wrap">
+        <input id="year" type="range" min="2000" max="2025" step="1" value="2025"
+               aria-label="Année affichée" aria-valuetext="2025">
+        <div class="ticks"><span>2000</span><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
+      </div>
+      <div class="btnrow">
+        <button class="primary" id="play" aria-pressed="false">Lecture</button>
+        <button class="chip" data-year="2000">2000</button>
+        <button class="chip" data-year="2010">2010</button>
+        <button class="chip" data-year="2020">2020</button>
+        <button class="chip" data-year="2025" aria-pressed="true">2025</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel span-2" aria-label="Indicateurs de l'année">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="panel" aria-label="Mix de production">
+    <h2>Mix de production <span id="mixYear">2025</span></h2>
+    <p class="sub">Répartition de la production nationale par filière, en TWh et en part de la production.</p>
+    <div class="chartwrap" style="--mw:600px"><svg id="mixbar" class="mixbar" viewBox="0 0 600 40" preserveAspectRatio="none" role="img"
+         aria-label="Barre du mix de production de l'année sélectionnée"></svg></div>
+    <div class="mixlist" id="mixlist"></div>
+  </section>
+
+  <section class="panel" aria-label="Bilan électrique annuel">
+    <h2>Bilan de l'année <span id="diagYear">2025</span></h2>
+    <p class="sub">Production par filière, solde des échanges et demande, sur le périmètre de la série OWID.</p>
+    <div class="chartwrap" style="--mw:520px"><svg id="diagram" viewBox="0 0 560 330" role="img"
+         aria-label="Schéma du bilan électrique : filières de production vers le jeu de barres, solde importateur, demande"></svg></div>
+    <p class="sub" style="margin-top:8px">
+      Égalité utilisée par la série : production + solde importateur = demande.
+      Le solde est négatif les années où le Maroc exporte davantage qu'il n'importe.
+    </p>
+  </section>
+
+  <section class="panel span-2" aria-label="Trajectoire de la production">
+    <h2>Production par filière, 2000-2025</h2>
+    <p class="sub">Aires empilées : production annuelle par filière. La ligne noire reprend la production totale,
+      connue depuis 1985, alors que la répartition par filière commence en 2000. Cliquez sur le graphique pour choisir une année.</p>
+    <div class="chartwrap" style="--mw:760px"><svg id="trajectory" viewBox="0 0 900 340" role="img"
+         aria-label="Aires empilées de la production par filière de 2000 à 2025"></svg></div>
+    <div class="legend" id="trajLegend"></div>
+  </section>
+
+  <section class="panel" aria-label="Part renouvelable de la production">
+    <h2>Part renouvelable de la production</h2>
+    <p class="sub">Série OWID, en pourcentage de la production électrique. Échelle 0-30 %.</p>
+    <div class="chartwrap" style="--mw:480px"><svg id="renewchart" viewBox="0 0 520 260" role="img"
+         aria-label="Évolution de la part renouvelable et de la part éolien plus solaire dans la production"></svg></div>
+    <div class="legend" id="renewLegend"></div>
+  </section>
+
+  <section class="panel" aria-label="Part renouvelable de la puissance installée">
+    <h2>Part renouvelable de la puissance installée</h2>
+    <p class="sub">Chiffres ONEE, en pourcentage de la puissance installée. Ce n'est pas la part de la production :
+      le dénominateur est la capacité, pas l'énergie produite.</p>
+    <div class="chartwrap" style="--mw:440px"><svg id="capchart" viewBox="0 0 520 260" role="img"
+         aria-label="Part des renouvelables dans la puissance installée en 2024 et 2025 selon l'ONEE"></svg></div>
+    <p class="sub" style="margin-top:6px">Puissance installée totale : 12 017 MW fin 2024, 12 314 MW fin 2025.</p>
+  </section>
+
+  <section class="panel span-2" aria-label="Chiffres officiels ONEE">
+    <h2>Demande et pointe officielles, ONEE</h2>
+    <p class="sub">Chiffres publiés par l'ONEE dans les communiqués de son conseil d'administration, repris tels quels.
+      Ils ne sont pas fusionnés avec la série OWID.</p>
+    <div class="onee-grid" id="oneeCards"></div>
+    <div class="record" id="oneeRecord"></div>
+    <p class="onee-note" id="oneeNote"></p>
+  </section>
+
+  <section class="panel span-2" aria-label="Comparaison des deux séries de demande">
+    <h2>Demande : deux séries, deux périmètres</h2>
+    <p class="sub">La demande annuelle existe dans les deux sources pour 2024 et 2025. Les barres sont côte à côte,
+      sans correction ni recalage : les définitions et les périmètres de chaque source sont différents, et l'écart
+      n'est pas interprété ici.</p>
+    <div class="chartwrap" style="--mw:560px"><svg id="compare" viewBox="0 0 620 280" role="img"
+         aria-label="Comparaison de la demande annuelle OWID et ONEE pour 2024 et 2025"></svg></div>
+    <div class="legend">
+      <span><i style="background:#0f6fb5"></i>OWID, demande de la série Energy</span>
+      <span><i style="background:#7a3ea1"></i>ONEE, demande nationale du communiqué</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Contrôles de cohérence">
+    <h2>Contrôles de cohérence</h2>
+    <p class="sub">Vérifications calculées dans la page à partir des données chargées, pour l'année affichée.</p>
+    <div id="checks"></div>
+  </section>
+
+  <section class="panel method" aria-label="Méthodologie">
+    <h2>Sources, unités, couverture</h2>
+    <ul>
+      <li><b>OWID</b> : jeu de données <i>Energy</i> d'Our World in Data, fichier
+        <code>owid_energy.csv</code> du catalogue OWID. Électricité du Maroc de 1985 à 2025,
+        répartition par filière et demande à partir de 2000. Unités : TWh, %, gCO<sub>2</sub>eq/kWh.</li>
+      <li><b>ONEE</b> : communiqués du conseil d'administration du 21 avril 2025 (exercice 2024)
+        et du 27 juillet 2026 (exercice 2025). Demande nationale, pointe annuelle, puissance installée.</li>
+      <li>Les deux sources ne sont ni additionnées ni recollées. La part renouvelable de la production (OWID)
+        et la part renouvelable de la puissance installée (ONEE) sont deux indicateurs distincts.</li>
+      <li>Version du jeu de données utilisée : ETag <span class="pin" id="pinEtag">-</span>,
+        dernier fichier publié le <span id="pinDate">-</span>, téléchargé le <span id="pinDl">-</span>.</li>
+      <li>Données annuelles publiées, aucune donnée en temps réel. Projet indépendant, sans lien avec l'ONEE.</li>
+    </ul>
+  </section>
+
+  <section class="panel span-2" aria-label="Tableau des données">
+    <h2>Tableau des données</h2>
+    <p class="sub">Toutes les années de la série OWID pour le Maroc. Cliquez sur une ligne pour l'afficher.
+      <a href="data/morocco_owid_energy.csv" download>Extraire en CSV</a>.</p>
+    <div class="scroll tablewrap">
+      <table id="datatable">
+        <thead>
+          <tr>
+            <th>Année</th><th>Production</th><th>Demande</th><th>Solde</th>
+            <th>Charbon</th><th>Gaz</th><th>Fioul</th><th>Hydraulique</th>
+            <th>Éolien</th><th>Solaire</th><th>Bioénergie</th><th>Autres EnR</th>
+            <th>Part EnR</th><th class="unitcol">gCO<sub>2</sub>eq/kWh</th><th>kWh/hab</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:8px">Unités : TWh sauf les deux dernières colonnes ; un tiret signale une valeur absente de la série.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Projet d'Iliass Kjaja. Données : Our World in Data (jeu de données Energy) et communiqués du conseil
+    d'administration de l'ONEE. Code source et méthode :
+    <a href="https://github.com/iliasskjaja/maroc-electricite-dashboard">github.com/iliasskjaja/maroc-electricite-dashboard</a>.</p>
+  <p>Licence MIT pour le code. Les données restent sous la licence et la citation de leurs producteurs.</p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

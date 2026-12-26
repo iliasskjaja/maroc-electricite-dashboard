@@ -1,0 +1,41 @@
+{
+  "source": "ONEE, communiqués du conseil d'administration",
+  "note": "Chiffres repris tels qu'ils sont publiés, arrondis compris. La demande de 2025 est donnée à 49 TWh dans le communiqué.",
+  "records": [
+    {
+      "year": 2024,
+      "published": "2025-04-21",
+      "communique": "Conseil d'administration du 21 avril 2025",
+      "url": "https://www.onee.ma/fr/medias/actualites/conseil-d-administration-de-l-onee-tenu-le-21-avril-2025",
+      "demand_as_published": "45 713 GWh",
+      "demand_twh": 45.713,
+      "demand_rounded": false,
+      "demand_growth_pct": 3.9,
+      "peak_mw": 7580,
+      "peak_period": "2024",
+      "installed_capacity_mw": 12017,
+      "renewables_capacity_share_pct": 45.4
+    },
+    {
+      "year": 2025,
+      "published": "2026-07-27",
+      "communique": "Conseil d'administration du 27 juillet 2026",
+      "url": "https://www.onee.ma/fr/medias/actualites/conseil-d-administration-de-l-onee-tenu-le-27-juillet-2026",
+      "demand_as_published": "49 TWh",
+      "demand_twh": 49.0,
+      "demand_rounded": true,
+      "demand_growth_pct": 7.4,
+      "peak_mw": 7990,
+      "peak_period": "août 2025",
+      "installed_capacity_mw": 12314,
+      "renewables_capacity_share_pct": 46.1
+    }
+  ],
+  "peak_record": {
+    "peak_mw": 8400,
+    "period": "juillet 2026",
+    "increase_mw": 410,
+    "increase_pct": 5,
+    "url": "https://www.onee.ma/fr/medias/actualites/conseil-d-administration-de-l-onee-tenu-le-27-juillet-2026"
+  }
+}
