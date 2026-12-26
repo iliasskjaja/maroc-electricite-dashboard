@@ -256,6 +256,9 @@ function renderDiagram() {
   const svg = document.getElementById('diagram');
   clear(svg);
   const W = 560, H = 330;
+  // sur un écran étroit, le schéma est mis à l'échelle : on agrandit le texte
+  // pour qu'il reste lisible une fois réduit à la largeur du téléphone
+  const fs = window.innerWidth < 640 ? 1.35 : 1;
   const busX = 210, busTop = 34, busBot = 244;
   const y0 = 44, y1 = 236;
   const fuels = order.filter(k => (cur.mix_twh[k] || 0) > 0);
@@ -269,13 +272,13 @@ function renderDiagram() {
     svg.appendChild(el('line', {
       x1: 168, y1: y, x2: busX, y2: y, stroke: COLORS[key], 'stroke-width': w, 'stroke-linecap': 'round'
     }));
-    svg.appendChild(el('text', { x: 160, y: y - 3, 'text-anchor': 'end', 'font-size': 11.5, fill: '#14202b' }, labels[key]));
-    svg.appendChild(el('text', { x: 160, y: y + 10, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6b7a' }, `${f(v)} TWh`));
+    svg.appendChild(el('text', { x: 160, y: y - 3, 'text-anchor': 'end', 'font-size': 11.5 * fs, fill: '#14202b' }, labels[key]));
+    svg.appendChild(el('text', { x: 160, y: y + 10, 'text-anchor': 'end', 'font-size': 11 * fs, fill: '#5b6b7a' }, `${f(v)} TWh`));
   });
 
   svg.appendChild(el('line', { x1: busX, y1: busTop, x2: busX, y2: busBot, stroke: '#14202b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
-  svg.appendChild(el('text', { x: busX - 8, y: 22, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6b7a' }, 'Jeu de barres'));
-  svg.appendChild(el('text', { x: busX + 8, y: 22, 'text-anchor': 'start', 'font-size': 12, fill: '#14202b', 'font-weight': 700 }, `${f(cur.production_twh)} TWh`));
+  svg.appendChild(el('text', { x: busX - 8, y: 22, 'text-anchor': 'end', 'font-size': 11 * fs, fill: '#5b6b7a' }, 'Jeu de barres'));
+  svg.appendChild(el('text', { x: busX + 8, y: 22, 'text-anchor': 'start', 'font-size': 12 * fs, fill: '#14202b', 'font-weight': 700 }, `${f(cur.production_twh)} TWh`));
 
   // flèche vers la demande
   const dy = 140;
@@ -284,9 +287,9 @@ function renderDiagram() {
 
   const box = el('g', {});
   box.appendChild(el('rect', { x: 330, y: 100, width: 218, height: 92, rx: 9, fill: '#f4f8fc', stroke: '#c3d6e6' }));
-  box.appendChild(el('text', { x: 344, y: 122, 'font-size': 11, fill: '#5b6b7a' }, 'DEMANDE (SÉRIE OWID)'));
-  box.appendChild(el('text', { x: 344, y: 150, 'font-size': 26, 'font-weight': 700, fill: '#14202b' }, `${f(cur.demand_twh)} TWh`));
-  box.appendChild(el('text', { x: 344, y: 172, 'font-size': 11.5, fill: '#5b6b7a' },
+  box.appendChild(el('text', { x: 344, y: 122, 'font-size': 11 * fs, fill: '#5b6b7a' }, 'DEMANDE (SÉRIE OWID)'));
+  box.appendChild(el('text', { x: 344, y: 150, 'font-size': 26 * fs, 'font-weight': 700, fill: '#14202b' }, `${f(cur.demand_twh)} TWh`));
+  box.appendChild(el('text', { x: 344, y: 172, 'font-size': 11.5 * fs, fill: '#5b6b7a' },
     `${f(cur.demand_per_capita_kwh, 0)} kWh par habitant`));
   svg.appendChild(box);
 
@@ -302,10 +305,10 @@ function renderDiagram() {
     svg.appendChild(el('path', { d: `M${ix},326 l-6,-10 l12,0 z`, fill: '#a8492f' }));
   }
   svg.appendChild(el('text', {
-    x: ix + 12, y: 300, 'font-size': 12, fill: up ? '#1d6f64' : '#8d3a25'
+    x: ix + 12, y: 300, 'font-size': 12 * fs, fill: up ? '#1d6f64' : '#8d3a25'
   }, up ? `Solde importateur ${signed(imp, 2, ' TWh')}` : `Solde exportateur ${f(Math.abs(imp), 2)} TWh`));
 
-  svg.appendChild(el('text', { x: 12, y: 320, 'font-size': 11, fill: '#5b6b7a' },
+  svg.appendChild(el('text', { x: 12, y: 320, 'font-size': 11 * fs, fill: '#5b6b7a' },
     'Production + solde des échanges = demande'));
 }
 
